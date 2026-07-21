@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>地球・人間環境フォーラム(GEF)学習ノート | 概要と演習問題</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+:root{
+  --paper:#eef1e6;
+  --card:#faf7ef;
+  --ink:#20281f;
+  --forest:#1f3d34;
+  --moss:#4b7a5d;
+  --rust:#a8582b;
+  --navy:#233a5c;
+  --gold:#b98a1f;
+  --line:#d5cfb8;
+  --ok:#3c7a4f;
+  --ng:#a8402f;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Noto Sans JP",sans-serif;
+  line-height:1.85;
+  background-image:
+    repeating-linear-gradient(to bottom, transparent, transparent 38px, rgba(60,50,20,0.045) 39px);
+}
+
+.mono{font-family:"JetBrains Mono",monospace;}
+
+/* ---------- layout shell ---------- */
+.wrap{max-width:920px;margin:0 auto;padding:0 22px 100px;}
+
+header.hero{
+  position:relative;
+  padding:64px 22px 46px;
+  background:var(--forest);
+  color:#f2ede0;
+  overflow:hidden;
+  border-bottom:6px solid var(--rust);
+}
+header.hero svg.contour{
+  position:absolute; inset:0; width:100%; height:100%;
+  opacity:.16; pointer-events:none;
+}
+.hero-inner{max-width:920px;margin:0 auto;position:relative;}
+.eyebrow{
+  font-family:"JetBrains Mono",monospace;
+  letter-spacing:.14em; font-size:12.5px; text-transform:uppercase;
+  color:#c9d9c9; border:1px solid rgba(255,255,255,.35);
+  display:inline-block; padding:4px 10px; border-radius:2px;
+}
+h1.title{
+  font-family:"Shippori Mincho",serif;
+  font-size:clamp(28px,4.6vw,42px);
+  margin:16px 0 8px; font-weight:700; letter-spacing:.02em;
+}
+.subtitle{color:#d7e3d3; font-size:15px; max-width:640px;}
+.hero-meta{
+  margin-top:26px; display:flex; gap:22px; flex-wrap:wrap;
+  font-family:"JetBrains Mono",monospace; font-size:12.5px; color:#cfe0cd;
+}
+.hero-meta div span{display:block; color:#8fb59a; font-size:10.5px; letter-spacing:.08em;}
+
+nav.toc{
+  background:var(--card);
+  border-bottom:1px solid var(--line);
+  position:sticky; top:0; z-index:50;
+  padding:10px 22px;
+}
+nav.toc .toc-inner{
+  max-width:920px;margin:0 auto;display:flex;gap:6px;flex-wrap:wrap;
+}
+nav.toc a{
+  font-size:12.5px; color:var(--forest); text-decoration:none;
+  padding:6px 10px; border-radius:20px; border:1px solid transparent;
+  font-family:"JetBrains Mono",monospace;
+  white-space:nowrap;
+}
+nav.toc a:hover{border-color:var(--moss); background:#eef4ec;}
+
+section{padding:46px 0 8px;}
+section h2{
+  font-family:"Shippori Mincho",serif;
+  font-size:24px; color:var(--forest);
+  border-left:6px solid var(--rust);
+  padding-left:14px; margin:0 0 6px;
+}
+section .lead{color:#4a5449; font-size:14.5px; margin:0 0 22px; padding-left:20px;}
+
+.card{
+  background:var(--card); border:1px solid var(--line);
+  border-radius:6px; padding:20px 22px; margin-bottom:16px;
+}
+.card h3{
+  margin:0 0 8px; font-size:16px; color:var(--navy);
+  font-family:"Shippori Mincho",serif; display:flex; align-items:center; gap:8px;
+}
+.card h3 .tag{
+  font-family:"JetBrains Mono",monospace; font-size:11px; color:#fff;
+  background:var(--moss); padding:2px 7px; border-radius:3px; letter-spacing:.03em;
+}
+.card p{margin:0; font-size:14.5px;}
+.card ul{margin:8px 0 0; padding-left:20px; font-size:14.5px;}
+.card ul li{margin-bottom:4px;}
+
+.grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px;}
+
+.fact-row{
+  display:grid; grid-template-columns:120px 1fr; gap:10px;
+  font-size:14.5px; padding:9px 0; border-bottom:1px dashed var(--line);
+}
+.fact-row:last-child{border-bottom:none;}
+.fact-row .k{font-family:"JetBrains Mono",monospace; color:var(--rust); font-size:12.5px; letter-spacing:.02em;}
+
+.pill{
+  display:inline-block; font-family:"JetBrains Mono",monospace; font-size:11px;
+  background:#e7e1cd; color:#5b5238; padding:2px 8px; border-radius:12px; margin:2px 4px 2px 0;
+}
+
+.callout{
+  background:#fbf1e2; border:1px solid #e3cf9e; border-left:5px solid var(--gold);
+  padding:16px 18px; border-radius:4px; font-size:14.5px; margin:18px 0;
+}
+.callout b{color:#8a641b;}
+
+/* glossary */
+.glossary dt{
+  font-family:"Shippori Mincho",serif; color:var(--navy); font-weight:700;
+  font-size:15.5px; margin-top:14px;
+}
+.glossary dd{margin:4px 0 0; font-size:14.5px;}
+
+/* ---------- quiz shared ---------- */
+.quiz-tabs{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px;}
+.quiz-tab-btn{
+  font-family:"JetBrains Mono",monospace; font-size:12.5px;
+  background:var(--card); border:1px solid var(--line); color:var(--forest);
+  padding:8px 14px; border-radius:20px; cursor:pointer;
+}
+.quiz-tab-btn.active{background:var(--forest); color:#fff; border-color:var(--forest);}
+.quiz-panel{display:none;}
+.quiz-panel.active{display:block;}
+
+.q-item{
+  background:var(--card); border:1px solid var(--line); border-radius:6px;
+  padding:18px 20px; margin-bottom:16px;
+}
+.q-item .q-num{
+  font-family:"JetBrains Mono",monospace; font-size:11.5px; color:#fff;
+  background:var(--navy); padding:2px 8px; border-radius:3px; margin-right:8px;
+}
+.q-text{font-size:15px; margin:10px 0 12px;}
+.q-item input[type="text"], .q-item textarea{
+  width:100%; font-family:"Noto Sans JP",sans-serif; font-size:14.5px;
+  border:1px solid var(--line); border-radius:4px; padding:9px 10px;
+  background:#fff; color:var(--ink);
+}
+.q-item textarea{min-height:80px; resize:vertical;}
+.blank-row{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:6px 0;}
+.blank-row label{font-size:13px; color:#6b6250; font-family:"JetBrains Mono",monospace;}
+.blank-row input{max-width:220px;}
+
+.choice{
+  display:flex; align-items:flex-start; gap:8px; padding:6px 8px; border-radius:4px;
+  font-size:14.5px; cursor:pointer;
+}
+.choice:hover{background:#f1ece0;}
+.choice input{margin-top:3px;}
+
+.btn{
+  font-family:"JetBrains Mono",monospace; font-size:13px; cursor:pointer;
+  background:var(--forest); color:#fff; border:none; border-radius:4px;
+  padding:8px 16px; margin-top:8px; margin-right:8px;
+}
+.btn.secondary{background:#fff; color:var(--forest); border:1px solid var(--moss);}
+.btn:hover{opacity:.88;}
+
+.feedback{
+  margin-top:10px; padding:10px 12px; border-radius:4px; font-size:14px; display:none;
+}
+.feedback.show{display:block;}
+.feedback.correct{background:#e7f2e9; border:1px solid var(--ok); color:#245a35;}
+.feedback.wrong{background:#fbeae6; border:1px solid var(--ng); color:#8c2f21;}
+.feedback .answer{font-family:"JetBrains Mono",monospace; font-weight:600;}
+.explain{
+  margin-top:8px; padding:10px 12px; background:#f4f8f2; border-left:4px solid var(--moss);
+  font-size:13.8px; display:none; border-radius:2px;
+}
+.explain.show{display:block;}
+
+.score-bar{
+  position:sticky; bottom:0; background:var(--forest); color:#fff;
+  padding:12px 20px; border-radius:8px 8px 0 0; display:flex;
+  justify-content:space-between; align-items:center; font-family:"JetBrains Mono",monospace;
+  font-size:13px; margin-top:20px; max-width:920px; margin-left:auto; margin-right:auto;
+}
+.score-bar b{font-size:16px; color:var(--gold);}
+
+footer{
+  text-align:center; font-size:12px; color:#7a7261; padding:30px 0 10px;
+  font-family:"JetBrains Mono",monospace;
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="contour" viewBox="0 0 900 300" preserveAspectRatio="none">
+    <path d="M-20,250 C150,180 250,300 400,220 C550,150 650,260 920,190" stroke="#fff" fill="none" stroke-width="1.5"/>
+    <path d="M-20,200 C150,140 250,240 400,170 C550,110 650,210 920,150" stroke="#fff" fill="none" stroke-width="1.5"/>
+    <path d="M-20,150 C150,100 250,190 400,130 C550,80 650,160 920,110" stroke="#fff" fill="none" stroke-width="1.5"/>
+    <path d="M-20,100 C150,60 250,140 400,90 C550,50 650,110 920,70" stroke="#fff" fill="none" stroke-width="1.5"/>
+  </svg>
+  <div class="hero-inner">
+    <span class="eyebrow">Study Note — 業務予習ノート</span>
+    <h1 class="title">一般財団法人 地球・人間環境フォーラム(GEF)</h1>
+    <p class="subtitle">ESG・金融機関まわりの記事を書く前に知っておきたい、団体の成り立ち・力を入れている活動・つながりのある団体・ESG金融の基礎用語・環境問題の基礎知識を1枚にまとめ、最後に演習問題をつけました。</p>
+    <div class="hero-meta">
+      <div><span>正式名称</span>一般財団法人 地球・人間環境フォーラム</div>
+      <div><span>英語名 / 略称</span>Global Environmental Forum（GEF）</div>
+      <div><span>設立</span>1990年5月</div>
+      <div><span>拠点</span>東京（台東区蔵前）／つくば</div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-inner">
+    <a href="#overview">01 団体概要</a>
+    <a href="#pillars">02 活動の8本柱</a>
+    <a href="#esg">03 ESG・金融の力点</a>
+    <a href="#network">04 つながりのある団体</a>
+    <a href="#glossary">05 知っておくべき用語</a>
+    <a href="#eco">06 環境問題の基礎</a>
+    <a href="#quiz">07 演習問題</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- 01 概要 -->
+  <section id="overview">
+    <h2>01. 団体概要</h2>
+    <p class="lead">まずは「何者か」を押さえる。名前が長いので社内では「GEF」「フォーラム」と略されることが多い。</p>
+    <div class="card">
+      <div class="fact-row"><div class="k">正式名称</div><div>一般財団法人 地球・人間環境フォーラム（英語：Global Environmental Forum／略称GEF）</div></div>
+      <div class="fact-row"><div class="k">法人格</div><div>一般財団法人（非営利の環境団体）。特定の企業や政党から独立した中間支援・研究団体という位置づけ。</div></div>
+      <div class="fact-row"><div class="k">設立</div><div>1990年5月。創設者は岡崎洋氏（1986年に環境事務次官に就任）。当時の国立公害研究所（現・国立環境研究所）所長であった近藤次郎氏（初代会長）と「優れた地球環境研究の成果を内外に発信する団体が必要」という考えで一致し、岡崎氏が退官後に自ら資金集めをして設立にこぎつけた。</div></div>
+      <div class="fact-row"><div class="k">名前の意味</div><div>「地球・人間環境フォーラム」という名称には、地球（自然）と人間が共生する環境づくりを目指すという意味に加え、行政・企業・研究者・NGO/NPO・メディアなど幅広い関係者が自由に集い議論する「共通の広場（フォーラム）」でありたいという思いが込められている。</div></div>
+      <div class="fact-row"><div class="k">ミッション</div><div>地球環境問題に関する科学的調査・研究、その成果の普及・啓発、政策提言。気候変動・森林減少・砂漠化など幅広いテーマについて、行政・企業・NPO/NGO・メディアと連携しながら分野横断的に取り組む。</div></div>
+      <div class="fact-row"><div class="k">拠点</div><div>東京事務所（台東区蔵前）とつくば事務所（茨城県つくば市）の2拠点。つくば事務所は国立環境研究所からの委託で、温室効果ガスの観測ステーションの維持管理・モニタリング業務を担っている。</div></div>
+    </div>
+    <div class="callout"><b>ここが大事：</b> GEFは「環境NGO」であると同時に、環境省など行政からの委託調査・事務局業務を長年担う「政策の実務を回す組織」という顔も持つ。ESG記事を書くうえでは、この“行政と民間をつなぐ結節点”という立ち位置を理解しておくと文脈がつかみやすい。</div>
+  </section>
+
+  <!-- 02 活動の8本柱 -->
+  <section id="pillars">
+    <h2>02. 活動の8本柱</h2>
+    <p class="lead">公式サイトの「活動紹介」は8つのカテゴリーに分かれている。全体像として押さえておく。</p>
+    <div class="grid">
+      <div class="card"><h3><span class="tag">01</span>気候変動</h3><p>温暖化に関する普及啓発活動、IPCC（気候変動に関する政府間パネル）関連情報の発信。</p></div>
+      <div class="card"><h3><span class="tag">02</span>森林</h3><p>フェアウッド・パートナーズ、タイガフォーラム、REDD（森林減少・劣化からの排出削減）のためのFPICガイドライン作成、企業とNGO/NPOの協働による森林保全「フォレストパートナーシップ」など。</p></div>
+      <div class="card"><h3><span class="tag">03</span>環境と経済</h3><p>環境と金融（21世紀金融行動原則の事務局など）、持続可能な原材料調達、サステナビリティ・コミュニケーション・ネットワーク（NSC）、環境コミュニケーション大賞。<b>まさに今の担当領域はここ。</b></p></div>
+      <div class="card"><h3><span class="tag">04</span>2Rの取り組み</h3><p>リユース食器の普及・ネットワークづくり・販売支援。使い捨て容器を減らすReduce/Reuseの実践活動。</p></div>
+      <div class="card"><h3><span class="tag">05</span>暮らしの中での実践・研究</h3><p>モンゴルでの砂漠化対処・自然災害対応、西アフリカでの砂漠化対処、小中学校での温暖化・省エネ学習支援など、現場に根差した活動。</p></div>
+      <div class="card"><h3><span class="tag">06</span>出版物・メディア</h3><p>月刊環境情報誌『グローバルネット』発行、地球環境映像祭、日本環境ジャーナリストの会の運営支援、各種報告書・刊行物。</p></div>
+      <div class="card"><h3><span class="tag">07</span>科学的調査研究</h3><p>温室効果ガス観測システムの維持管理、環境生物研究施設の維持管理、化学物質のリスク調査、水質分析、フィールド調査、生態系の多様性保全など。</p></div>
+      <div class="card"><h3><span class="tag">08</span>他団体・ネットワーク支援</h3><p>アジア協働大学院（AUI）推進機構、公益信託地球環境日本基金、持続可能なスポーツイベントを実現するNGO/NPO連絡会、マタギプロジェクトなど、他団体の活動基盤を支える役割。</p></div>
+    </div>
+  </section>
+
+  <!-- 03 ESG・金融 -->
+  <section id="esg">
+    <h2>03. ESG・金融機関まわりで力を入れていること</h2>
+    <p class="lead">担当記事に直結する部分。ここは特に厚めに。</p>
+
+    <div class="card">
+      <h3><span class="tag">柱</span>21世紀金融行動原則（PFA21）の事務局</h3>
+      <p>正式名称は「持続可能な社会の構築のための金融行動原則」。国連のUNEP金融イニシアティブの流れを受け、環境省を事務局として2013年に策定された、日本の金融機関向けの自主的な行動原則。GEFは策定初年度から環境省事業として事務局を担当し、2017年度（平成29年度）に会費制で自主運営化された後も、正式に事務局を継続している。2018年10月時点で265の金融機関等が署名済み。</p>
+      <ul>
+        <li>Webサイトは <span class="pill">pfa21.jp</span> として独立して運営されている。</li>
+        <li>金融機関が「環境・社会に配慮した金融行動をとる」ことを自主的に宣言する枠組みで、メガバンクから地方銀行・信用金庫まで幅広く署名。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag">柱</span>サステナビリティ・コミュニケーション・ネットワーク（NSC）</h3>
+      <p>企業・金融機関などが環境・サステナビリティに関する情報発信力を高めるための勉強会・ネットワーク。定例勉強会を開催しており、直近では「水リスク」など気候変動が企業活動や食料に与える影響のような、投融資判断にも関わるテーマを扱っている。</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag">柱</span>環境コミュニケーション大賞</h3>
+      <p>企業やNPO/NGO、行政などの環境コミュニケーション（報告書・広報・ウェブ発信など）の取り組みを表彰する制度。ESG開示の質を底上げする狙いがある。</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag">発信</span>動画シリーズ「動画で知るESG地域金融」</h3>
+      <p>21世紀金融行動原則の枠組みの中で公開されている動画コンテンツ。地域金融機関がESGにどう取り組むかを分かりやすく解説するシリーズで、地域金融機関向けの啓発という位置づけ。</p>
+    </div>
+
+    <div class="callout">
+      <b>過去の実績として押さえておきたいこと：</b> 2000年頃から環境省事業として、開発途上国において国際協力銀行（JBIC）などの公的金融機関が実施する開発プロジェクトの「環境社会配慮」についての調査を継続的に実施してきた。これは「民間金融機関のESG」より前の、公的金融機関の環境配慮というテーマの積み重ねであり、GEFが金融と環境の接点を長く扱ってきた組織であることの裏付けになる。
+    </div>
+  </section>
+
+  <!-- 04 つながりのある団体 -->
+  <section id="network">
+    <h2>04. つながりのある団体・キーパーソン</h2>
+    <p class="lead">記事の中で言及する可能性が高い名前をまとめておく。</p>
+    <div class="grid">
+      <div class="card"><h3>環境省</h3><p>21世紀金融行動原則・ESG地域金融政策など、多くの事業がGEFへの委託・共同運営という形でつながる、最大の行政パートナー。</p></div>
+      <div class="card"><h3>国立環境研究所（NIES）</h3><p>つくば事務所での温室効果ガス観測業務の委託元。科学的調査研究の柱を支える連携先。</p></div>
+      <div class="card"><h3>21世紀金融行動原則 署名金融機関</h3><p>メガバンク・地方銀行・信用金庫・保険会社など265以上（2018年時点）。ESG地域金融の記事では個別金融機関の取組事例として登場しやすい。</p></div>
+      <div class="card"><h3>UNEP金融イニシアティブ（UNEP FI）</h3><p>国連環境計画による金融機関向けの枠組み。21世紀金融行動原則の成立の背景にある国際的な流れ。</p></div>
+      <div class="card"><h3>日本環境ジャーナリストの会</h3><p>環境専門のジャーナリスト・編集者のネットワークで、GEFが運営を支援。取材・執筆の実務面でつながりが深い。</p></div>
+      <div class="card"><h3>他の環境NGO・国際機関</h3><p>プラスチック規制やナフサ問題などでは他の環境団体と共同提言を行うこともあり、単独ではなく連携ベースで政策提言をする姿勢が特徴。</p></div>
+    </div>
+  </section>
+
+  <!-- 05 用語集 -->
+  <section id="glossary">
+    <h2>05. ESG記事を書く上で知っておくべき基礎用語</h2>
+    <p class="lead">上司との会話や原稿で普通に出てくる前提知識。意味を人に説明できるレベルにしておく。</p>
+    <dl class="glossary">
+      <dt>ESG</dt>
+      <dd>Environment（環境）・Social（社会）・Governance（企業統治）の頭文字。財務情報だけでなく、この3つの非財務情報を考慮して投資・融資を判断する考え方。</dd>
+
+      <dt>ESG投資／ESG金融</dt>
+      <dd>投融資の判断において、企業のESGへの取り組みを重視する金融のあり方全般。上場企業向けの「ESG投資」と、地域の中小企業を対象にした「ESG地域金融」に大きく分けて語られることが多い。</dd>
+
+      <dt>ESG地域金融</dt>
+      <dd>環境省が主導し、地方銀行・信用金庫など地域金融機関が、地域の企業の環境・社会面の取り組みを評価しながら融資・支援を行う枠組み。2018年の「ESG金融懇談会提言」を経て2019年に「ESG金融ハイレベル・パネル」が設置され、共通ビジョンの策定など議論が続いている。</dd>
+
+      <dt>21世紀金融行動原則（PFA21）</dt>
+      <dd>正式名称「持続可能な社会の構築のための金融行動原則」。2013年策定、GEFが事務局を担う日本独自の金融機関向け自主原則。</dd>
+
+      <dt>赤道原則（Equator Principles）</dt>
+      <dd>大規模プロジェクトへの融資（プロジェクトファイナンス）の際に、環境・社会への影響を審査する国際的な民間金融機関向けの自主的枠組み。GEFが調査してきた「開発金融機関の環境社会配慮」の流れの延長線上にある。</dd>
+
+      <dt>TCFD（気候関連財務情報開示タスクフォース）</dt>
+      <dd>気候変動が企業経営に与えるリスク・機会を財務情報として開示することを求める国際的な枠組み。</dd>
+
+      <dt>TNFD（自然関連財務情報開示タスクフォース）</dt>
+      <dd>気候だけでなく、生物多様性など自然資本に関するリスク・機会の開示を求める新しい枠組み。TCFDの「自然版」として近年注目度が高い。</dd>
+
+      <dt>プラネタリーバウンダリー（地球の限界）</dt>
+      <dd>地球が安全に活動できる環境容量を科学的に示した概念。9項目のうち、生物圏の一体性（絶滅速度）・生物地球化学的循環（窒素・リン）・土地利用変化・気候変動の4項目はすでに限界を超えているとされる。ESG・サステナビリティ文脈で「なぜ今取り組むべきか」を説明する根拠としてよく引用される。</dd>
+
+      <dt>サステナブルファイナンス／グリーンボンド／トランジション・ファイナンス</dt>
+      <dd>環境・社会課題の解決に資金を向ける金融手法の総称、環境改善効果のある事業に使途を限定した債券、脱炭素へ移行途上にある産業の取組を資金面で支える金融手法。金融庁・環境省が推進策を継続的に公表している。</dd>
+    </dl>
+  </section>
+
+  <!-- 06 環境問題の基礎 -->
+  <section id="eco">
+    <h2>06. 団体を離れて押さえておきたい環境問題の基礎</h2>
+    <p class="lead">GEFが扱う個別テーマの背景知識。記事の説明部分で必要になる。</p>
+    <div class="grid">
+      <div class="card"><h3>気候変動（温暖化）</h3><p>気候やそのパターンの長期的な変化。近年の急速な変化の主な原因は人間活動による温室効果ガス排出とされ、企業・金融機関にとっても物理的リスク（災害等）と移行リスク（規制強化等）の両面で経営課題になっている。</p></div>
+      <div class="card"><h3>フェアウッド</h3><p>伐採地の森林環境や地域社会に配慮して生産・調達された木材・木材製品、およびその利用を広める考え方。合法性・持続可能性の証明されていない木材の利用が森林減少や違法伐採を助長するという問題意識が背景にある。</p></div>
+      <div class="card"><h3>パーム油の環境・社会問題</h3><p>食品や日用品に広く使われる油だが、生産地（東南アジアなど）での熱帯林伐採・生物多様性の損失・地域住民との土地利用をめぐる摩擦が指摘されている。企業の持続可能な原材料調達方針で頻出のテーマ。</p></div>
+      <div class="card"><h3>2R（リユース・リデュース）とプラスチック問題</h3><p>使い捨て容器・プラスチックごみを減らす取り組み。近年はナフサ不足など資源循環と経済合理性を両立させる管理の在り方が課題になっている。</p></div>
+      <div class="card"><h3>“コモンズの悲劇”</h3><p>アメリカの生物学者ギャレット・ハーディンが1968年に提唱した概念。誰もが自由に利用できる共有資源（コモンズ）は、各利用者が自己利益を追求すると乱獲・枯渇に至るという問題提起で、気候変動や漁業資源など地球規模の環境課題を説明する基礎理論としてよく使われる。</p></div>
+    </div>
+  </section>
+
+  <!-- 07 演習問題 -->
+  <section id="quiz">
+    <h2>07. 演習問題</h2>
+    <p class="lead">ここまでの内容の理解度チェック。穴埋め・説明・文章読解・応用の4種類。答え合わせボタンを押すと採点・解説が表示されます。</p>
+
+    <div class="quiz-tabs">
+      <button class="quiz-tab-btn active" data-tab="fill">穴埋め問題</button>
+      <button class="quiz-tab-btn" data-tab="explain">説明問題</button>
+      <button class="quiz-tab-btn" data-tab="reading">文章問題</button>
+      <button class="quiz-tab-btn" data-tab="advanced">応用問題</button>
+    </div>
+
+    <!-- ===== 穴埋め問題 ===== -->
+    <div class="quiz-panel active" id="panel-fill">
+
+      <div class="q-item" data-type="fill">
+        <div class="q-text"><span class="q-num">F1</span>地球・人間環境フォーラムの英語名称は（　①　）であり、略称は（　②　）である。</div>
+        <div class="blank-row"><label>①</label><input type="text" class="blank" data-answers="Global Environmental Forum"></div>
+        <div class="blank-row"><label>②</label><input type="text" class="blank" data-answers="GEF"></div>
+        <button class="btn check-fill">答え合わせ</button>
+        <div class="feedback"></div>
+        <div class="explain">GEFは団体名の頭文字。設立趣旨の説明などで英語表記とセットで登場するので、名刺交換や初対面の紹介文でもそのまま使える。</div>
+      </div>
+
+      <div class="q-item" data-type="fill">
+        <div class="q-text"><span class="q-num">F2</span>GEFの設立は（　①　）年（　②　）月で、創設者は元環境事務次官の（　③　）氏である。</div>
+        <div class="blank-row"><label>①</label><input type="text" class="blank" data-answers="1990"></div>
+        <div class="blank-row"><label>②</label><input type="text" class="blank" data-answers="5,五"></div>
+        <div class="blank-row"><label>③</label><input type="text" class="blank" data-answers="岡崎洋,岡崎"></div>
+        <button class="btn check-fill">答え合わせ</button>
+        <div class="feedback"></div>
+        <div class="explain">1990年設立で、来年で30年以上の歴史を持つ団体。創設者は環境庁（当時）の事務次官経験者で、行政出身者が民間の立場から団体を立ち上げたという経緯を押さえておくと、GEFが行政と近い距離感で活動してきた理由が分かる。</div>
+      </div>
+
+      <div class="q-item" data-type="fill">
+        <div class="q-text"><span class="q-num">F3</span>GEFが事務局を務める「持続可能な社会の構築のための金融行動原則」は通称（　①　）と呼ばれ、（　②　）年に策定された。2018年10月時点で（　③　）の金融機関等が署名している。</div>
+        <div class="blank-row"><label>①</label><input type="text" class="blank" data-answers="21世紀金融行動原則,PFA21"></div>
+        <div class="blank-row"><label>②</label><input type="text" class="blank" data-answers="2013"></div>
+        <div class="blank-row"><label>③</label><input type="text" class="blank" data-answers="265"></div>
+        <button class="btn check-fill">答え合わせ</button>
+        <div class="feedback"></div>
+        <div class="explain">この原則の事務局運営は、GEFのESG・金融関連業務の中核。担当記事で「21世紀金融行動原則」という語が出たら、GEFが事務局を担っているという事実は必ずセットで思い出せるようにしておく。</div>
+      </div>
+
+      <div class="q-item" data-type="fill">
+        <div class="q-text"><span class="q-num">F4</span>GEFの拠点は東京と（　①　）であり、（　①　）事務所は（　②　）の委託を受けて温室効果ガスの観測業務を行っている。</div>
+        <div class="blank-row"><label>①</label><input type="text" class="blank" data-answers="つくば"></div>
+        <div class="blank-row"><label>②</label><input type="text" class="blank" data-answers="国立環境研究所,NIES"></div>
+        <button class="btn check-fill">答え合わせ</button>
+        <div class="feedback"></div>
+        <div class="explain">GEFは政策提言・情報発信のイメージが強いが、つくば事務所では地に足の着いた科学観測業務も担っている、という二面性を示す事実。</div>
+      </div>
+
+      <div class="q-item" data-type="fill">
+        <div class="q-text"><span class="q-num">F5</span>GEFが発行する月刊環境情報誌の名前は『（　①　）』である。</div>
+        <div class="blank-row"><label>①</label><input type="text" class="blank" data-answers="グローバルネット"></div>
+        <button class="btn check-fill">答え合わせ</button>
+        <div class="feedback"></div>
+        <div class="explain">出版物・メディア分野の代表的な発信手段。ESG関連の特集が組まれることもあるので、自分の担当記事がここに掲載される可能性も意識しておくとよい。</div>
+      </div>
+
+      <div class="q-item" data-type="fill">
+        <div class="q-text"><span class="q-num">F6</span>森林分野で、伐採地の環境や地域社会に配慮した木材・木材製品の普及を目指す考え方を（　①　）と呼ぶ。</div>
+        <div class="blank-row"><label>①</label><input type="text" class="blank" data-answers="フェアウッド"></div>
+        <button class="btn check-fill">答え合わせ</button>
+        <div class="feedback"></div>
+        <div class="explain">「フェアウッド・パートナーズ」という企業・団体連携の枠組み名にもなっている、GEFの森林分野の看板テーマ。</div>
+      </div>
+
+      <div class="q-item" data-type="fill">
+        <div class="q-text"><span class="q-num">F7</span>企業・金融機関の環境コミュニケーション力を高めるための勉強会ネットワークを（　①　）といい、アルファベット3文字で（　②　）と略される。</div>
+        <div class="blank-row"><label>①</label><input type="text" class="blank" data-answers="サステナビリティ・コミュニケーション・ネットワーク"></div>
+        <div class="blank-row"><label>②</label><input type="text" class="blank" data-answers="NSC"></div>
+        <button class="btn check-fill">答え合わせ</button>
+        <div class="feedback"></div>
+        <div class="explain">ESG開示・情報発信の質を上げるための場で、環境コミュニケーション大賞ともつながりが深い取り組み。</div>
+      </div>
+
+      <button class="btn" id="score-fill-btn">穴埋め問題をまとめて採点</button>
+    </div>
+
+    <!-- ===== 説明問題 ===== -->
+    <div class="quiz-panel" id="panel-explain">
+
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">E1</span>「21世紀金融行動原則」とは何か、GEFが果たしている役割も含めて説明しなさい。</div>
+        <textarea placeholder="ここに自分の言葉で説明を書いてみましょう"></textarea>
+        <button class="btn secondary toggle-model">模範解答を見る</button>
+        <div class="explain">
+          正式名称は「持続可能な社会の構築のための金融行動原則」。UNEP金融イニシアティブなど国際的な流れを受け、環境省を事務局として2013年に策定された、日本の金融機関向けの自主的な行動原則である。GEFは策定初年度から事務局業務を担っており、2017年度に会費制で自主運営化されたあとも正式に事務局を継続している。2018年10月時点で265の金融機関等が署名するなど、日本の金融機関がESGに取り組む際の代表的な「入り口」の一つになっている。
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">E2</span>NSC（サステナビリティ・コミュニケーション・ネットワーク）とはどのような取り組みか説明しなさい。</div>
+        <textarea placeholder="ここに自分の言葉で説明を書いてみましょう"></textarea>
+        <button class="btn secondary toggle-model">模範解答を見る</button>
+        <div class="explain">
+          企業や金融機関などが、自社の環境・サステナビリティへの取り組みを社会に伝える「コミュニケーション力」を高めることを目的にしたネットワーク・勉強会の枠組み。定例勉強会を開催しており、気候変動が引き起こす水リスクと食料への影響のように、経営判断や投融資判断に関わるテーマも扱う。環境コミュニケーション大賞とあわせて、ESG情報開示の質の向上を後押しする役割を担っている。
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">E3</span>「フェアウッド」という概念について、なぜ必要とされているのかを含めて説明しなさい。</div>
+        <textarea placeholder="ここに自分の言葉で説明を書いてみましょう"></textarea>
+        <button class="btn secondary toggle-model">模範解答を見る</button>
+        <div class="explain">
+          フェアウッドとは、伐採地の森林環境や地域社会に配慮して生産・流通した木材・木材製品、およびその利用を広める考え方である。出所や合法性が確認されない木材の利用は、違法伐採や森林減少、地域住民とのトラブルを助長するおそれがあるため、調達先の環境・社会配慮を確認しながら木材を選ぶことが必要とされている。GEFは「フェアウッド・パートナーズ」という枠組みを通じて、企業やNGOと連携しながらこの考え方の普及に取り組んでいる。
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">E4</span>プラネタリーバウンダリー（地球の限界）とはどのような概念か、ESGとの関係も含めて説明しなさい。</div>
+        <textarea placeholder="ここに自分の言葉で説明を書いてみましょう"></textarea>
+        <button class="btn secondary toggle-model">模範解答を見る</button>
+        <div class="explain">
+          地球が人間の活動を安全に受け止められる環境容量を、科学的な指標として示した概念。気候変動、土地利用変化、生物圏の一体性（生物種の絶滅速度）、生物地球化学的循環（窒素・リンの循環）など9つの項目からなり、このうち4項目についてはすでに人間の安全な活動範囲を超えていると指摘されている。ESGの文脈では、「なぜ企業や金融機関が今すぐ環境配慮に取り組む必要があるのか」を科学的根拠として説明するために引用されることが多い。
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===== 文章問題 ===== -->
+    <div class="quiz-panel" id="panel-reading">
+      <div class="card" style="margin-bottom:22px;">
+        <h3>次の文章を読んで、以下の設問に答えなさい。</h3>
+        <p style="font-size:14.5px;">
+          日本の金融機関が環境・社会に配慮した行動をとる枠組みとして、2013年に「持続可能な社会の構築のための金融行動原則」（通称：21世紀金融行動原則）が環境省を事務局としてつくられた。GEFは策定の初年度から環境省事業としてこの事務局業務を担い、2017年度に会費制による自主運営へと移行した後も、引き続き正式な事務局としての役割を続けている。<br><br>
+          一方で、環境省はこの原則とは別に、地域の金融機関を対象とした「ESG地域金融」の普及にも力を入れている。2018年の提言を経て、2019年には官民の代表が議論する「ESG金融ハイレベル・パネル」が設置され、地方銀行や信用金庫が地域企業の環境・社会面の取り組みを評価しながら融資・支援を行う仕組みづくりが進められている。GEFが公開している動画シリーズ「動画で知るESG地域金融」も、こうした地域金融機関への普及啓発の一環として位置づけられる。
+        </p>
+      </div>
+
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">R1</span>21世紀金融行動原則の事務局運営について、正しいものを選びなさい。</div>
+        <label class="choice"><input type="radio" name="r1" value="a">GEFは策定当初のみ事務局を担い、その後は環境省に業務が移管された</label>
+        <label class="choice"><input type="radio" name="r1" value="b">GEFは策定初年度から一貫して事務局を担っており、自主運営化後も継続している</label>
+        <label class="choice"><input type="radio" name="r1" value="c">事務局はUNEPが担当し、GEFは調査協力のみを行っている</label>
+        <button class="btn check-radio" data-group="r1" data-correct="b">答え合わせ</button>
+        <div class="feedback"></div>
+        <div class="explain">文章2文目に、GEFが初年度から事務局を担い、自主運営化後も正式な事務局を続けているとある。移管や協力のみという記述は誤り。</div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">R2</span>「ESG地域金融」の説明として、文章の内容に合うものを選びなさい。</div>
+        <label class="choice"><input type="radio" name="r2" value="a">上場企業のみを対象にした投資家向けの評価制度である</label>
+        <label class="choice"><input type="radio" name="r2" value="b">地方銀行や信用金庫が地域企業の環境・社会面の取り組みを評価しながら融資・支援を行う仕組みである</label>
+        <label class="choice"><input type="radio" name="r2" value="c">GEFが単独で制度設計から運営まで担っている国際的な認証制度である</label>
+        <button class="btn check-radio" data-group="r2" data-correct="b">答え合わせ</button>
+        <div class="feedback"></div>
+        <div class="explain">文章後半に、地域金融機関が地域企業の環境・社会面の取り組みを評価しながら融資・支援する仕組みだと明記されている。</div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">R3</span>「動画で知るESG地域金融」はどのような位置づけのコンテンツか、文章から読み取れるものを選びなさい。</div>
+        <label class="choice"><input type="radio" name="r3" value="a">21世紀金融行動原則とは無関係に環境省が単独で制作したもの</label>
+        <label class="choice"><input type="radio" name="r3" value="b">地域金融機関へのESG普及啓発の一環として位置づけられるもの</label>
+        <label class="choice"><input type="radio" name="r3" value="c">大手メガバンク向けの専門研修教材</label>
+        <button class="btn check-radio" data-group="r3" data-correct="b">答え合わせ</button>
+        <div class="feedback"></div>
+        <div class="explain">文章最後の一文に「地域金融機関への普及啓発の一環として位置づけられる」とある。地方銀行・信用金庫を主な対象としている点もヒントになる。</div>
+      </div>
+    </div>
+
+    <!-- ===== 応用問題 ===== -->
+    <div class="quiz-panel" id="panel-advanced">
+      <div class="q-item">
+        <div class="q-text">
+          <span class="q-num">A1</span>
+          あなたはGEFの広報担当として、「地方の信用金庫がESGにどう取り組めばよいか」という記事を書くことになりました。この記事の中で触れるべきGEF関連の仕組み・団体・用語を最低3つ挙げ、それぞれをどう記事に活かすか説明しなさい。
+        </div>
+        <textarea placeholder="ここに自分なりの構成案を書いてみましょう"></textarea>
+        <button class="btn secondary toggle-model">模範解答・解説を見る</button>
+        <div class="explain">
+          <p style="margin-top:0;"><b>模範解答の一例：</b></p>
+          <p><b>① 21世紀金融行動原則（PFA21）</b>：信用金庫が最初に検討すべき「入り口」として紹介する。GEFが事務局を務める日本独自の自主原則であり、すでに265以上の金融機関が署名していることを伝えれば、「特別なことではなく、多くの同業がすでに取り組んでいる」という安心材料として使える。</p>
+          <p><b>② ESG地域金融（環境省の枠組み）</b>：署名だけで終わらせず、実際に地域企業への融資判断にどう組み込むかという実務レベルの話として紹介する。ESG金融ハイレベル・パネルでの共通ビジョンなど、行政側の後押しがあることを示すと説得力が増す。</p>
+          <p><b>③ NSC（サステナビリティ・コミュニケーション・ネットワーク）</b>：取り組みを始めた後、それをどう「伝えるか」という情報発信の課題を解決する場として紹介する。信用金庫は取材対応やIR・広報の専門人材が少ないことが多いため、他社の事例を学べる勉強会の存在は実用的な提案になる。</p>
+          <p><b>解説：</b> 3つの仕組みは「① 枠組みに参加する→② 実務に落とし込む→③ 発信する」という時系列でつながっており、記事の構成としてもこの順番で並べると読者（信用金庫の担当者）が次に何をすればよいか分かりやすくなる。GEFという1つの団体が、この3段階すべてに関わっているという点を示すと、GEFの存在意義そのものの説明にもなる。</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="score-bar">
+    <span>客観問題スコア</span>
+    <span><b id="score-display">0</b> / <span id="score-total">10</span> 問正解</span>
+  </div>
+
+  <footer>Study note generated for internal reference — 一般財団法人 地球・人間環境フォーラム 公式サイト（gef.or.jp）掲載情報をもとに作成</footer>
+</div>
+
+<script>
+(function(){
+  let correctCount = 0;
+  let answeredKeys = new Set();
+  const scoreDisplay = document.getElementById('score-display');
+
+  function bumpScore(key, isCorrect){
+    if(answeredKeys.has(key)) return; // count each question once
+    answeredKeys.add(key);
+    if(isCorrect) correctCount++;
+    scoreDisplay.textContent = correctCount;
+  }
+
+  // ---- tabs ----
+  document.querySelectorAll('.quiz-tab-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.quiz-tab-btn').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('.quiz-panel').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-'+btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // ---- fill-in-blank check ----
+  function normalize(s){
+    return s.trim().toLowerCase().replace(/\s+/g,'');
+  }
+
+  document.querySelectorAll('.check-fill').forEach((btn, idx)=>{
+    btn.addEventListener('click', ()=>{
+      const item = btn.closest('.q-item');
+      const blanks = item.querySelectorAll('.blank');
+      let allCorrect = true;
+      blanks.forEach(inp=>{
+        const accepted = inp.dataset.answers.split(',').map(normalize);
+        const val = normalize(inp.value || '');
+        const ok = accepted.includes(val);
+        inp.style.borderColor = val === '' ? 'var(--line)' : (ok ? 'var(--ok)' : 'var(--ng)');
+        if(!ok) allCorrect = false;
+      });
+      const fb = item.querySelector('.feedback');
+      fb.classList.add('show');
+      if(allCorrect){
+        fb.classList.remove('wrong'); fb.classList.add('correct');
+        fb.innerHTML = '✅ 正解です。';
+      } else {
+        fb.classList.remove('correct'); fb.classList.add('wrong');
+        const answers = Array.from(blanks).map(b=>b.dataset.answers.split(',')[0]).join(' / ');
+        fb.innerHTML = '❌ もう一度確認しましょう。正解例：<span class="answer">'+answers+'</span>';
+      }
+      item.querySelector('.explain').classList.add('show');
+      bumpScore('fill-'+idx, allCorrect);
+    });
+  });
+
+  // ---- score-all fill button (re-checks everything) ----
+  document.getElementById('score-fill-btn').addEventListener('click', ()=>{
+    document.querySelectorAll('#panel-fill .check-fill').forEach(b=>b.click());
+  });
+
+  // ---- radio (reading comprehension) check ----
+  document.querySelectorAll('.check-radio').forEach((btn, idx)=>{
+    btn.addEventListener('click', ()=>{
+      const group = btn.dataset.group;
+      const correct = btn.dataset.correct;
+      const selected = document.querySelector('input[name="'+group+'"]:checked');
+      const item = btn.closest('.q-item');
+      const fb = item.querySelector('.feedback');
+      fb.classList.add('show');
+      if(!selected){
+        fb.classList.remove('correct'); fb.classList.add('wrong');
+        fb.innerHTML = '選択肢を選んでから答え合わせしてください。';
+        return;
+      }
+      const isCorrect = selected.value === correct;
+      if(isCorrect){
+        fb.classList.remove('wrong'); fb.classList.add('correct');
+        fb.innerHTML = '✅ 正解です。';
+      } else {
+        fb.classList.remove('correct'); fb.classList.add('wrong');
+        fb.innerHTML = '❌ 不正解です。もう一度文章を読み直してみましょう。';
+      }
+      item.querySelector('.explain').classList.add('show');
+      bumpScore('radio-'+group, isCorrect);
+    });
+  });
+
+  // ---- model answer toggles (explain / advanced, not auto-scored) ----
+  document.querySelectorAll('.toggle-model').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const exp = btn.closest('.q-item').querySelector('.explain');
+      exp.classList.toggle('show');
+      btn.textContent = exp.classList.contains('show') ? '模範解答を隠す' : '模範解答を見る';
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
